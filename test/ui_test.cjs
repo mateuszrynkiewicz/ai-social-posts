@@ -1,0 +1,20 @@
+const puppeteer = require("/Users/mateuszrynkiewicz/Documents/Cloud/Web designe/node_modules/puppeteer");
+(async () => {
+  const b = await puppeteer.launch({ headless: "new", executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" });
+  const p = await b.newPage();
+  await p.setViewport({ width: 1280, height: 900, deviceScaleFactor: 2 });
+  p.on("console", (m) => m.type() === "error" && console.log("console:", m.text()));
+  await p.goto("file://" + require("path").resolve(__dirname, "../index.html"));
+  await p.evaluate((k) => { localStorage.setItem("sg_apiKey", k); }, process.env.ANTHROPIC_API_KEY);
+  await p.reload();
+  await p.screenshot({ path: "ui_empty.png" });
+  await p.type("#brandVoice", "Warm, calm, a little playful. Short sentences. Max one emoji. No hard selling.");
+  await p.type("#brief", "Launch of our new 30-minute lunchtime yoga class for office workers. Tuesdays and Thursdays at 12:15, Studio Lotus, 5 min from the business park. First class free, then 15 EUR per class or 99 EUR for 10. Goal: sign-ups for the first free class.");
+  await p.click("#go");
+  await p.waitForSelector(".post textarea", { timeout: 120000 }).catch(async () => console.log("ERR:", await p.$eval("#error", (e) => e.textContent)));
+  const n = await p.$$eval(".post", (x) => x.length);
+  const badges = await p.$$eval(".badge", (x) => x.map((e) => e.textContent + (e.classList.contains("ok") ? " ok" : " BAD")));
+  console.log("posts:", n, badges.join(" | "));
+  await p.screenshot({ path: "ui_result.png", fullPage: true });
+  await b.close();
+})();

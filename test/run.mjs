@@ -1,0 +1,10 @@
+import Anthropic from "@anthropic-ai/sdk";
+import fs from "node:fs";
+import "../generator.js";
+const { generate } = globalThis.SocialGen;
+const cfg = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+const t = Date.now();
+const res = await generate(Anthropic, { apiKey: process.env.ANTHROPIC_API_KEY, ...cfg });
+fs.writeFileSync(process.argv[3], JSON.stringify({ input: cfg, ...res }, null, 2));
+for (const p of res.posts) console.log(`--- ${p.platform} #${p.variant} (${p.angle}) ${p.count}/${p.limit} ${p.ok ? "OK" : "OVER"}\n${p.full}\n`);
+console.log("usage", JSON.stringify(res.usage), "model", res.model, ((Date.now()-t)/1000).toFixed(1)+"s");

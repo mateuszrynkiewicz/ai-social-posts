@@ -1,0 +1,4 @@
+test/node_modules/
+test/*.png
+test/out_*.json
+.DS_Store

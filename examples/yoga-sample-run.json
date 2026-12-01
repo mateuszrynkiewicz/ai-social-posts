@@ -1,0 +1,178 @@
+{
+  "input": {
+    "brief": "Launch of our new 30-minute lunchtime yoga class for office workers. Tuesdays and Thursdays at 12:15, Studio Lotus, 5 min from the business park. First class free, then 15 EUR per class or 99 EUR for 10. Goal: sign-ups for the first free class.",
+    "brandVoice": "Warm, calm, a little playful. Short sentences. Max one emoji. No hard selling.",
+    "samples": "Monday energy is overrated. Tuesday at 7am? That's where the magic is. Mats are ready. 🌿\n\nYou don't need to touch your toes. You just need to show up. We'll handle the rest.",
+    "platforms": [
+      "facebook",
+      "instagram",
+      "linkedin",
+      "x",
+      "threads"
+    ],
+    "variants": 2
+  },
+  "posts": [
+    {
+      "platform": "facebook",
+      "variant": 1,
+      "angle": "Relatable desk-lunch habit",
+      "text": "Lunch at your desk again? We get it.\n\nOur new lunchtime yoga class takes just 30 minutes. Tuesdays and Thursdays at 12:15. Studio Lotus is 5 minutes from the business park.\n\nNo flexibility required. No experience needed. Just you and a mat.\n\nYour first class is free. Want us to save you a spot for Tuesday? 🌿",
+      "hashtags": [
+        "LunchtimeYoga"
+      ],
+      "full": "Lunch at your desk again? We get it.\n\nOur new lunchtime yoga class takes just 30 minutes. Tuesdays and Thursdays at 12:15. Studio Lotus is 5 minutes from the business park.\n\nNo flexibility required. No experience needed. Just you and a mat.\n\nYour first class is free. Want us to save you a spot for Tuesday? 🌿\n\n#LunchtimeYoga",
+      "count": 325,
+      "limit": 63206,
+      "ok": true
+    },
+    {
+      "platform": "facebook",
+      "variant": 2,
+      "angle": "Simple details, bring a colleague",
+      "text": "Thirty minutes. That's all we're asking.\n\nStudio Lotus now has a lunchtime yoga class for office workers. Tuesdays and Thursdays at 12:15, just 5 minutes from the business park.\n\nTry your first class for free. If you like it, it's 15 EUR per class or 99 EUR for 10.\n\nWho's the colleague you'd bring along?",
+      "hashtags": [
+        "OfficeYoga",
+        "StudioLotus"
+      ],
+      "full": "Thirty minutes. That's all we're asking.\n\nStudio Lotus now has a lunchtime yoga class for office workers. Tuesdays and Thursdays at 12:15, just 5 minutes from the business park.\n\nTry your first class for free. If you like it, it's 15 EUR per class or 99 EUR for 10.\n\nWho's the colleague you'd bring along?\n\n#OfficeYoga #StudioLotus",
+      "count": 331,
+      "limit": 63206,
+      "ok": true
+    },
+    {
+      "platform": "instagram",
+      "variant": 1,
+      "angle": "Best meeting of the day",
+      "text": "Your 12:15 meeting just got a lot better. No slides. No agenda. Just a mat. 🌿\n\nOur new lunchtime yoga class is here.\n30 minutes.\nTuesdays and Thursdays at 12:15.\nStudio Lotus, 5 minutes from the business park.\n\nStretch out the morning.\nBreathe.\nHead back to your desk a little lighter.\n\nYour first class is free.\nSave your spot via the link in bio.",
+      "hashtags": [
+        "lunchtimeyoga",
+        "officeyoga",
+        "yogabreak",
+        "studiolotus"
+      ],
+      "full": "Your 12:15 meeting just got a lot better. No slides. No agenda. Just a mat. 🌿\n\nOur new lunchtime yoga class is here.\n30 minutes.\nTuesdays and Thursdays at 12:15.\nStudio Lotus, 5 minutes from the business park.\n\nStretch out the morning.\nBreathe.\nHead back to your desk a little lighter.\n\nYour first class is free.\nSave your spot via the link in bio.\n\n#lunchtimeyoga #officeyoga #yogabreak #studiolotus",
+      "count": 400,
+      "limit": 2200,
+      "ok": true
+    },
+    {
+      "platform": "instagram",
+      "variant": 2,
+      "angle": "No flexibility, no hour needed",
+      "text": "You don't need to be flexible. You don't need an hour. You just need a lunch break.\n\nSay hello to 30-minute lunchtime yoga for office workers.\n\nTuesdays and Thursdays at 12:15.\nStudio Lotus, just 5 minutes from the business park.\n\nShort enough to fit your day.\nLong enough to feel the difference.\n\nYour first class is on us.\nAfter that, 15 EUR per class or 99 EUR for 10.\n\nCurious? Book your free class through the link in bio.",
+      "hashtags": [
+        "lunchbreak",
+        "officeyoga",
+        "yogaforbeginners",
+        "studiolotus"
+      ],
+      "full": "You don't need to be flexible. You don't need an hour. You just need a lunch break.\n\nSay hello to 30-minute lunchtime yoga for office workers.\n\nTuesdays and Thursdays at 12:15.\nStudio Lotus, just 5 minutes from the business park.\n\nShort enough to fit your day.\nLong enough to feel the difference.\n\nYour first class is on us.\nAfter that, 15 EUR per class or 99 EUR for 10.\n\nCurious? Book your free class through the link in bio.\n\n#lunchbreak #officeyoga #yogaforbeginners #studiolotus",
+      "count": 483,
+      "limit": 2200,
+      "ok": true
+    },
+    {
+      "platform": "linkedin",
+      "variant": 1,
+      "angle": "Lunch breaks aren't real breaks",
+      "text": "Most lunch breaks aren't really breaks. They're emails with a sandwich.\n\nWe wanted to make a real pause easier to take. So we built a class around the time office workers actually have.\n\nNew at Studio Lotus:\n→ 30-minute lunchtime yoga\n→ Tuesdays and Thursdays at 12:15\n→ 5 minutes from the business park\n\nThirty minutes is short enough to fit into a working day. Long enough to step away from the screen, move, and breathe.\n\nNo experience needed. You don't need to touch your toes. You just need to show up. We'll handle the rest.\n\nYour first class is free. After that, it's 15 EUR per class or 99 EUR for a 10-class pack.\n\nIf your afternoons could use a reset, come try one. Send us a message and we'll save you a spot.",
+      "hashtags": [
+        "WorkplaceWellbeing",
+        "LunchBreak",
+        "Yoga",
+        "OfficeLife"
+      ],
+      "full": "Most lunch breaks aren't really breaks. They're emails with a sandwich.\n\nWe wanted to make a real pause easier to take. So we built a class around the time office workers actually have.\n\nNew at Studio Lotus:\n→ 30-minute lunchtime yoga\n→ Tuesdays and Thursdays at 12:15\n→ 5 minutes from the business park\n\nThirty minutes is short enough to fit into a working day. Long enough to step away from the screen, move, and breathe.\n\nNo experience needed. You don't need to touch your toes. You just need to show up. We'll handle the rest.\n\nYour first class is free. After that, it's 15 EUR per class or 99 EUR for a 10-class pack.\n\nIf your afternoons could use a reset, come try one. Send us a message and we'll save you a spot.\n\n#WorkplaceWellbeing #LunchBreak #Yoga #OfficeLife",
+      "count": 771,
+      "limit": 3000,
+      "ok": true
+    },
+    {
+      "platform": "linkedin",
+      "variant": 2,
+      "angle": "Thirty minutes is enough",
+      "text": "You don't need an hour for a proper break. Thirty minutes will do.\n\nThat's the idea behind our new lunchtime yoga class for office workers at Studio Lotus.\n\nThe details are simple:\n• Tuesdays and Thursdays at 12:15\n• 30 minutes, start to finish\n• 5 minutes from the business park\n• First class free\n\nWe kept it short on purpose. A lunch break is precious. You should be able to move, breathe and still be back at your desk with time to spare.\n\nIt's also an easy one to share. Bring a colleague. Breaks are easier to protect when someone else is expecting you on the mat next to them.\n\nAfter your free first class, it's 15 EUR per class or 99 EUR for 10.\n\nSo, what does your lunch break usually look like? And would you swap it for this one on a Tuesday?",
+      "hashtags": [
+        "WorkplaceWellbeing",
+        "WorkLifeBalance",
+        "LunchtimeYoga"
+      ],
+      "full": "You don't need an hour for a proper break. Thirty minutes will do.\n\nThat's the idea behind our new lunchtime yoga class for office workers at Studio Lotus.\n\nThe details are simple:\n• Tuesdays and Thursdays at 12:15\n• 30 minutes, start to finish\n• 5 minutes from the business park\n• First class free\n\nWe kept it short on purpose. A lunch break is precious. You should be able to move, breathe and still be back at your desk with time to spare.\n\nIt's also an easy one to share. Bring a colleague. Breaks are easier to protect when someone else is expecting you on the mat next to them.\n\nAfter your free first class, it's 15 EUR per class or 99 EUR for 10.\n\nSo, what does your lunch break usually look like? And would you swap it for this one on a Tuesday?\n\n#WorkplaceWellbeing #WorkLifeBalance #LunchtimeYoga",
+      "count": 806,
+      "limit": 3000,
+      "ok": true
+    },
+    {
+      "platform": "x",
+      "variant": 1,
+      "angle": "Lunch break idea",
+      "text": "Lunch break idea: 30 minutes of yoga.\n\nTuesdays and Thursdays at 12:15. Studio Lotus, 5 min from the business park. First class is free.\n\nMats are ready. 🌿",
+      "hashtags": [
+        "LunchtimeYoga"
+      ],
+      "full": "Lunch break idea: 30 minutes of yoga.\n\nTuesdays and Thursdays at 12:15. Studio Lotus, 5 min from the business park. First class is free.\n\nMats are ready. 🌿\n\n#LunchtimeYoga",
+      "count": 172,
+      "limit": 280,
+      "ok": true
+    },
+    {
+      "platform": "x",
+      "variant": 2,
+      "angle": "Remove the excuses",
+      "text": "You don't need an hour. You don't need to touch your toes.\n\nJust 30 minutes at lunch. New yoga class, Tue & Thu at 12:15, Studio Lotus. Your first one's on us.",
+      "hashtags": [
+        "OfficeYoga"
+      ],
+      "full": "You don't need an hour. You don't need to touch your toes.\n\nJust 30 minutes at lunch. New yoga class, Tue & Thu at 12:15, Studio Lotus. Your first one's on us.\n\n#OfficeYoga",
+      "count": 172,
+      "limit": 280,
+      "ok": true
+    },
+    {
+      "platform": "threads",
+      "variant": 1,
+      "angle": "Honest lunch break question",
+      "text": "Honest question: when did you last take a real lunch break? Not the desk-sandwich kind.\n\nWe just launched a 30-minute lunchtime yoga class. Tuesdays and Thursdays at 12:15, 5 minutes from the business park. First class is free.\n\nTell us your lunch break habits. No judgment. 🌿",
+      "hashtags": [
+        "lunchtimeyoga"
+      ],
+      "full": "Honest question: when did you last take a real lunch break? Not the desk-sandwich kind.\n\nWe just launched a 30-minute lunchtime yoga class. Tuesdays and Thursdays at 12:15, 5 minutes from the business park. First class is free.\n\nTell us your lunch break habits. No judgment. 🌿\n\n#lunchtimeyoga",
+      "count": 292,
+      "limit": 500,
+      "ok": true
+    },
+    {
+      "platform": "threads",
+      "variant": 2,
+      "angle": "Calendar says lunch, mat",
+      "text": "Tuesday, 12:15. Your calendar says \"lunch\". We say \"mat\".\n\nNew 30-minute yoga class at Studio Lotus, made for office folks. Thursdays too. First one is free, then 15 EUR a class or 99 EUR for 10.\n\nWho's the colleague you'd drag along?",
+      "hashtags": [
+        "officeyoga"
+      ],
+      "full": "Tuesday, 12:15. Your calendar says \"lunch\". We say \"mat\".\n\nNew 30-minute yoga class at Studio Lotus, made for office folks. Thursdays too. First one is free, then 15 EUR a class or 99 EUR for 10.\n\nWho's the colleague you'd drag along?\n\n#officeyoga",
+      "count": 247,
+      "limit": 500,
+      "ok": true
+    }
+  ],
+  "usage": [
+    {
+      "input_tokens": 1489,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 4361,
+      "output_tokens_details": {
+        "thinking_tokens": 2194
+      },
+      "service_tier": "standard",
+      "inference_geo": "global",
+      "speed": "standard"
+    }
+  ],
+  "model": "claude-opus-5-5"
+}

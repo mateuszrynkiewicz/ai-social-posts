@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Social Post Generator</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#6b6b70; --line:#e6e6ea; --bg:#f7f7f9; --card:#fff; --accent:#3b5bdb; --ok:#2b8a3e; --bad:#c92a2a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:28px 20px 8px; max-width:1100px; margin:auto; }
+  h1 { margin:0 0 4px; font-size:24px; }
+  .sub { color:var(--muted); margin:0; }
+  main { max-width:1100px; margin:auto; padding:12px 20px 60px; display:grid; grid-template-columns: 400px 1fr; gap:22px; align-items:start; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .panel + .panel { margin-top:14px; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  label { display:block; font-weight:600; font-size:13px; margin:12px 0 4px; }
+  .hint { font-weight:400; color:var(--muted); }
+  textarea, input[type=text], input[type=password], input[type=url], select {
+    width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  textarea { resize:vertical; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .chips label { display:inline-flex; gap:6px; align-items:center; font-weight:500; margin:4px 10px 4px 0; }
+  button { font:inherit; border-radius:8px; border:1px solid var(--line); background:#fff; padding:8px 12px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); font-weight:600; width:100%; padding:12px; margin-top:16px; }
+  button.primary:disabled { opacity:.6; cursor:wait; }
+  button.small { padding:4px 9px; font-size:13px; }
+  details summary { cursor:pointer; font-weight:600; }
+  .error { color:var(--bad); margin-top:10px; white-space:pre-wrap; }
+  .platform { margin-bottom:22px; }
+  .platform h3 { margin:0 0 8px; font-size:16px; }
+  .post { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:10px; }
+  .post .top { display:flex; justify-content:space-between; gap:8px; margin-bottom:8px; font-size:13px; color:var(--muted); }
+  .post textarea { border:none; padding:0; min-height:120px; font-size:15px; }
+  .badge { font-weight:700; padding:1px 8px; border-radius:10px; font-size:12px; }
+  .badge.ok { background:#ebfbee; color:var(--ok); } .badge.bad { background:#fff5f5; color:var(--bad); }
+  .empty { color:var(--muted); text-align:center; padding:60px 20px; border:2px dashed var(--line); border-radius:12px; }
+  .meta { color:var(--muted); font-size:12px; margin-top:8px; }
+  .spinner { display:inline-block; width:14px; height:14px; border:2px solid #fff; border-right-color:transparent; border-radius:50%; animation:spin .8s linear infinite; vertical-align:-2px; margin-right:6px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>AI Social Post Generator</h1>
+  <p class="sub">Brief or link in &rarr; ready-to-post copy for Facebook, Instagram, LinkedIn, X and Threads, in your brand voice.</p>
+</header>
+
+<main>
+  <section>
+    <div class="panel">
+      <details id="setup">
+        <summary>⚙️ Setup (once)</summary>
+        <label>Claude API key <span class="hint">— saved only in this browser</span></label>
+        <input id="apiKey" type="password" placeholder="sk-ant-..." autocomplete="off">
+        <label>Model</label>
+        <select id="model">
+          <option value="claude-opus-5-5">Claude Opus 5.5 — best quality (~$0.01–0.05 per run)</option>
+          <option value="claude-sonnet-5-5">Claude Sonnet 5.5 — faster, about half the cost</option>
+        </select>
+      </details>
+    </div>
+
+    <div class="panel">
+      <h2>1. Brand profile <span class="hint">(saved for next time)</span></h2>
+      <label>Brand voice notes</label>
+      <textarea id="brandVoice" rows="4" placeholder="e.g. Warm, expert but never preachy. Short sentences. Max one emoji. We say 'you', never 'customers'."></textarea>
+      <label>Sample posts you like <span class="hint">— 2–5 posts, separated by a blank line</span></label>
+      <textarea id="samples" rows="6" placeholder="Paste a few of your best posts here. The generator copies their style."></textarea>
+      <div class="row" style="margin-top:10px">
+        <button class="small" id="exportProfile" type="button">Export profile</button>
+        <button class="small" id="importProfile" type="button">Import profile</button>
+        <input id="importFile" type="file" accept="application/json" hidden>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>2. What is this post about?</h2>
+      <label>Brief</label>
+      <textarea id="brief" rows="5" placeholder="e.g. New 30-min lunchtime yoga class for office workers, Tue & Thu 12:15, first class free. Goal: sign-ups."></textarea>
+      <label>Link to your page <span class="hint">— optional, Claude reads it for facts</span></label>
+      <input id="url" type="url" placeholder="https://your-site.com/new-offer">
+      <label>Platforms</label>
+      <div class="chips" id="platforms"></div>
+      <div class="row">
+        <div style="flex:1"><label>Variants per platform</label>
+          <select id="variants"><option>1</option><option selected>2</option><option>3</option></select></div>
+        <div style="flex:1"><label>Language <span class="hint">(optional)</span></label>
+          <input id="language" type="text" placeholder="same as brief"></div>
+      </div>
+      <button class="primary" id="go" type="button">Generate posts</button>
+      <div class="error" id="error"></div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="empty">Your posts will appear here.<br>Each one shows its character count against the platform limit.</div>
+  </section>
+</main>
+
+<script src="generator.js"></script>
+<script>
+(() => {
+  const G = window.SocialGen;
+  const $ = (id) => document.getElementById(id);
+  const store = { get: (k, d) => localStorage.getItem("sg_" + k) ?? d, set: (k, v) => localStorage.setItem("sg_" + k, v) };
+  const FIELDS = ["apiKey", "model", "brandVoice", "samples", "variants", "language"];
+
+  // platform checkboxes
+  const chosen = JSON.parse(store.get("platforms", '["facebook","instagram","linkedin","x"]'));
+  $("platforms").innerHTML = Object.entries(G.PLATFORMS).map(([id, p]) =>
+    `<label><input type="checkbox" value="${id}" ${chosen.includes(id) ? "checked" : ""}> ${p.label}</label>`).join("");
+
+  // restore + autosave settings and brand profile
+  FIELDS.forEach((f) => { const v = store.get(f, null); if (v !== null) $(f).value = v;
+    $(f).addEventListener("input", () => store.set(f, $(f).value)); });
+  $("platforms").addEventListener("change", () => store.set("platforms", JSON.stringify(platforms())));
+  if (!$("apiKey").value) $("setup").open = true;
+
+  function platforms() { return [...$("platforms").querySelectorAll("input:checked")].map((i) => i.value); }
+
+  // export / import of the brand profile (to share it with a colleague or a second computer)
+  $("exportProfile").onclick = () => {
+    const blob = new Blob([JSON.stringify({ brandVoice: $("brandVoice").value, samples: $("samples").value }, null, 2)], { type: "application/json" });
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "brand-profile.json" });
+    a.click();
+  };
+  $("importProfile").onclick = () => $("importFile").click();
+  $("importFile").onchange = async (e) => {
+    const data = JSON.parse(await e.target.files[0].text());
+    ["brandVoice", "samples"].forEach((f) => { $(f).value = data[f] || ""; store.set(f, $(f).value); });
+  };
+
+  let Anthropic = null;
+  async function sdk() {
+    if (!Anthropic) Anthropic = (await import("https://esm.sh/@anthropic-ai/sdk@1.16.0")).default;
+    return Anthropic;
+  }
+
+  $("go").onclick = async () => {
+    $("error").textContent = "";
+    if (!$("apiKey").value.trim()) { $("setup").open = true; $("error").textContent = "Add your Claude API key in Setup first."; return; }
+    const btn = $("go");
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner"></span>Writing… ${$("url").value ? "(reading your page, ~30 s)" : "(~10 s)"}`;
+    try {
+      const res = await G.generate(await sdk(), {
+        browser: true, apiKey: $("apiKey").value.trim(), model: $("model").value,
+        brief: $("brief").value, url: $("url").value.trim(), brandVoice: $("brandVoice").value,
+        samples: $("samples").value, platforms: platforms(), variants: +$("variants").value,
+        language: $("language").value.trim(),
+      });
+      render(res);
+    } catch (err) {
+      $("error").textContent = friendly(err);
+    } finally {
+      btn.disabled = false; btn.textContent = "Generate posts";
+    }
+  };
+
+  function friendly(err) {
+    const s = err && (err.status || 0);
+    if (s === 401) return "The API key is not valid. Check it in Setup.";
+    if (s === 429) return "Too many requests right now — wait a minute and try again.";
+    if (s >= 500) return "Claude is temporarily unavailable — try again in a moment.";
+    return "Something went wrong: " + (err && err.message ? err.message : err);
+  }
+
+  function render({ posts, usage, model }) {
+    const by = {};
+    posts.forEach((p) => (by[p.platform] ||= []).push(p));
+    const tokensIn = usage.reduce((n, u) => n + u.input_tokens, 0), tokensOut = usage.reduce((n, u) => n + u.output_tokens, 0);
+    $("results").innerHTML = `<div class="row" style="justify-content:flex-end;margin-bottom:10px">
+        <button class="small" id="copyAll">Copy all</button><button class="small" id="dl">Download .txt</button></div>` +
+      Object.entries(by).map(([pl, list]) => `<div class="platform"><h3>${G.PLATFORMS[pl].label}</h3>` +
+        list.map((p, i) => `<div class="post" data-pl="${pl}">
+          <div class="top"><span>Variant ${p.variant} · ${esc(p.angle)}</span>
+            <span><span class="badge ${p.ok ? "ok" : "bad"}">${p.count} / ${p.limit}</span>
+            <button class="small copy">Copy</button></span></div>
+          <textarea>${esc(p.full)}</textarea></div>`).join("") + `</div>`).join("") +
+      `<div class="meta">${model} · ${tokensIn.toLocaleString()} input / ${tokensOut.toLocaleString()} output tokens. Edit any post directly — the counter updates.</div>`;
+
+    $("results").querySelectorAll(".post").forEach((card) => {
+      const ta = card.querySelector("textarea"), badge = card.querySelector(".badge");
+      const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
+      fit();
+      ta.addEventListener("input", () => {
+        fit();
+        const n = G.charCount(ta.value, card.dataset.pl), lim = G.PLATFORMS[card.dataset.pl].limit;
+        badge.textContent = `${n} / ${lim}`; badge.className = "badge " + (n <= lim ? "ok" : "bad");
+      });
+      card.querySelector(".copy").onclick = (e) => copy(ta.value, e.target);
+    });
+    const allText = () => [...$("results").querySelectorAll(".post")].map((c) =>
+      `[${G.PLATFORMS[c.dataset.pl].label}]\n${c.querySelector("textarea").value}`).join("\n\n------\n\n");
+    $("copyAll").onclick = (e) => copy(allText(), e.target);
+    $("dl").onclick = () => {
+      const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([allText()], { type: "text/plain" })), download: "posts.txt" });
+      a.click();
+    };
+  }
+
+  async function copy(text, btn) {
+    await navigator.clipboard.writeText(text);
+    const old = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(() => (btn.textContent = old), 1200);
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+})();
+</script>
+</body>
+</html>
