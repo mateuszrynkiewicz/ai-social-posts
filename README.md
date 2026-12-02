@@ -12,7 +12,7 @@ Turn a short brief **or a link to your page** into ready-to-publish posts for **
 - **Your voice:** paste brand-voice notes and a few posts you like — they are saved in the browser, and can be exported/imported as a file to share with a colleague.
 - **Reads your page:** give a link and Claude fetches it for facts (prices, dates, features) — it is told never to invent numbers or claims.
 - **Fits the limits:** every post shows `characters / limit` using each platform's own rules (on X a link counts as 23 characters). Anything over the limit is shortened automatically before you see it.
-- **Edit, copy, done:** edit any post in place (the counter updates), copy one post or all of them, or download a `.txt`.
+- **Edit, copy, done:** edit any post in place (the counter updates), copy one post or all of them, download a `.txt`, or a **spreadsheet (.csv)** with platform, variant, angle, post, character count and source link — opens in Excel / Google Sheets / Notion.
 - **No-code alternative:** [`prompts/PROMPT_LIBRARY.md`](prompts/PROMPT_LIBRARY.md) has the same instructions as copy-paste prompts for ChatGPT / Claude.ai.
 
 See [`examples/yoga-sample-run.md`](examples/yoga-sample-run.md) for 10 unedited posts generated from one test brief.

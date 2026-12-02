@@ -173,10 +173,10 @@
     posts.forEach((p) => (by[p.platform] ||= []).push(p));
     const tokensIn = usage.reduce((n, u) => n + u.input_tokens, 0), tokensOut = usage.reduce((n, u) => n + u.output_tokens, 0);
     $("results").innerHTML = `<div class="row" style="justify-content:flex-end;margin-bottom:10px">
-        <button class="small" id="copyAll">Copy all</button><button class="small" id="dl">Download .txt</button></div>` +
+        <button class="small" id="copyAll">Copy all</button><button class="small" id="dl">Download .txt</button><button class="small" id="csv">Download spreadsheet (.csv)</button></div>` +
       Object.entries(by).map(([pl, list]) => `<div class="platform"><h3>${G.PLATFORMS[pl].label}</h3>` +
         list.map((p, i) => `<div class="post" data-pl="${pl}">
-          <div class="top"><span>Variant ${p.variant} · ${esc(p.angle)}</span>
+          <div class="top"><span class="angle" data-v="${p.variant}" data-a="${esc(p.angle)}">Variant ${p.variant} · ${esc(p.angle)}</span>
             <span><span class="badge ${p.ok ? "ok" : "bad"}">${p.count} / ${p.limit}</span>
             <button class="small copy">Copy</button></span></div>
           <textarea>${esc(p.full)}</textarea></div>`).join("") + `</div>`).join("") +
@@ -196,6 +196,17 @@
     const allText = () => [...$("results").querySelectorAll(".post")].map((c) =>
       `[${G.PLATFORMS[c.dataset.pl].label}]\n${c.querySelector("textarea").value}`).join("\n\n------\n\n");
     $("copyAll").onclick = (e) => copy(allText(), e.target);
+    $("csv").onclick = () => {
+      const q = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+      const rows = [["Platform", "Variant", "Angle", "Post", "Characters", "Limit", "Source"]].concat(
+        [...$("results").querySelectorAll(".post")].map((c) => {
+          const pl = c.dataset.pl, a = c.querySelector(".angle"), txt = c.querySelector("textarea").value;
+          return [G.PLATFORMS[pl].label, a.dataset.v, a.dataset.a, txt, G.charCount(txt, pl), G.PLATFORMS[pl].limit, $("url").value.trim()];
+        }));
+      const csv = "\ufeff" + rows.map((r) => r.map(q).join(",")).join("\r\n");   // BOM: Excel opens UTF-8 correctly
+      const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "posts.csv" });
+      a.click();
+    };
     $("dl").onclick = () => {
       const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([allText()], { type: "text/plain" })), download: "posts.txt" });
       a.click();
